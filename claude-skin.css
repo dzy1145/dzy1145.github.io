@@ -96,6 +96,23 @@ html[data-theme-switch]::view-transition-new(root) {
   }
 }
 
+/* ---------- 头像照片（替换原来的字母 C；墨夜 / Claude 两套皮肤共用） ---------- */
+.logo__mark--photo,
+.avatar--photo {
+  overflow: hidden;
+  padding: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.logo__mark--photo img,
+.avatar--photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
 /* =========================================================
    Claude Editorial skin
    六色：paper #EFEAE0 / card #E5DFD2 / ink #1A1A1A /

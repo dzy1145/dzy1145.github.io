@@ -40,6 +40,7 @@ personal-site/
 ├── 404.html                  # 自定义 404
 ├── assets/
 │   ├── favicon.svg
+│   ├── avatar.webp           # 头像（512×512，顶部 logo 徽记 + 首屏名片共用）
 │   ├── og.png                # 社交分享图（1200×630）
 │   ├── fonts/                # Geist / Geist Mono + OFL 授权
 │   └── projects/
@@ -104,6 +105,8 @@ personal-site/
 站点已部署到 **<https://dzy1145.github.io/>**：`og:image`、`twitter:image`、`og:url`、`canonical` 和 JSON-LD 都已指向这个域名。
 
 分享图已按当前姓名和邮箱生成。以后要改，打开 `preview/og-template.html`，替换文字后按 1200×630 截图，覆盖 `assets/og.png` 即可；favicon 改 `assets/favicon.svg` 里的字母路径。
+
+头像使用 `assets/avatar.webp`（512×512，正方形 WebP）：同时用于左上角 logo 徽记和首屏名片头像，墨夜 / Claude 两套皮肤共用；换头像时用同尺寸正方形 WebP 覆盖这个文件即可（页面按 `object-fit: cover` 裁切）。
 
 ## 自定义
 
