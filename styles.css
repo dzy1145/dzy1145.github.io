@@ -34,7 +34,7 @@
   --muted: #9b9b9b;
 
   /* 品牌色 */
-  --violet: #7c5cff;
+  --violet: #7350ff;
   --indigo: #6366f1;
   --cyan: #22d3ee;
   --pink: #f472b6;
@@ -316,10 +316,10 @@ h3 {
 .btn--primary {
   background: var(--violet);
   color: #fff;
-  box-shadow: 0 10px 30px -14px rgba(124, 92, 255, 0.9);
+  box-shadow: 0 10px 30px -14px rgba(115, 80, 255, 0.9);
 }
 .btn--primary:hover {
-  background: #6d4aff;
+  background: #5f3bf2;
   box-shadow: 0 14px 34px -14px rgba(124, 92, 255, 1);
 }
 
