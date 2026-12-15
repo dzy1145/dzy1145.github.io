@@ -682,7 +682,8 @@ html[data-skin="claude"] .cover--zaoba {
   background: var(--surface-3);
 }
 html[data-skin="claude"] .cover--jianji {
-  background: var(--surface-2);
+  /* 标志橙的浅 tint：比 #DDD6C8 更暖、更轻，和粉色图标及暖卡片同调。 */
+  background: #ebd5c4;
 }
 html[data-skin="claude"] .project__cover::after {
   display: none;
@@ -850,5 +851,439 @@ html[data-skin="claude"] .toast {
   .skin-toggle svg,
   .skin-toggle {
     transition: none;
+  }
+}
+
+/* =========================================================
+   Claude Editorial · 整页版式重排
+   宽留白 / 细分隔线 / 衬线大标题 / 无框栏目 / 三列原则
+   ========================================================= */
+
+/* ---------- 顶部：编辑式通栏，不再是胶囊盒子 ---------- */
+html[data-skin="claude"] .site-header {
+  padding: 0 var(--gutter);
+  border-bottom: 1px solid transparent;
+  background: rgba(239, 234, 224, 0.96);
+  transition: border-color 0.3s var(--ease);
+}
+html[data-skin="claude"] .site-header.is-scrolled {
+  border-bottom-color: var(--line);
+}
+html[data-skin="claude"] .header__inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  width: 100%;
+  max-width: var(--container);
+  height: 68px;
+  margin-inline: auto;
+  padding: 0;
+  gap: 24px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+html[data-skin="claude"] .header__inner::before {
+  display: none;
+}
+html[data-skin="claude"] .header__inner .logo {
+  grid-column: 1;
+  justify-self: start;
+}
+html[data-skin="claude"] .header__inner .nav {
+  grid-column: 2;
+  justify-self: center;
+}
+html[data-skin="claude"] .header__inner .header-actions {
+  grid-column: 3;
+  justify-self: end;
+}
+html[data-skin="claude"] .site-header.is-scrolled .header__inner {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+@media (min-width: 961px) {
+  html[data-skin="claude"] .nav {
+    gap: 8px;
+  }
+  html[data-skin="claude"] .nav__link {
+    position: relative;
+    padding: 8px 10px;
+    border-radius: 0;
+    background: transparent;
+    color: var(--muted);
+  }
+  html[data-skin="claude"] .nav__link:hover {
+    background: transparent;
+    color: var(--ink);
+  }
+  html[data-skin="claude"] .nav__link.is-active {
+    background: transparent;
+    color: var(--ink);
+  }
+  html[data-skin="claude"] .nav__link.is-active::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 1px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--orange);
+    transform: translateX(-50%);
+  }
+  html[data-skin="claude"] .nav__cta.btn--primary {
+    margin-left: 4px;
+    padding: 7px 14px 7px 32px;
+    border-color: var(--line-strong);
+    font-size: 13.5px;
+  }
+}
+
+/* ---------- 首屏：更多留白，隐藏科技跑马灯 ---------- */
+html[data-skin="claude"] .hero {
+  padding-top: 152px;
+  padding-bottom: 80px;
+}
+html[data-skin="claude"] .hero__inner {
+  gap: 80px;
+}
+html[data-skin="claude"] .marquee {
+  display: none;
+}
+
+/* ---------- 分区：通栏细线，间距放大 ---------- */
+html[data-skin="claude"] main .section {
+  padding-block: 104px 112px;
+  border-top: 1px solid var(--line);
+}
+html[data-skin="claude"] .section__head {
+  max-width: 840px;
+  margin-bottom: 56px;
+}
+html[data-skin="claude"] .section__head--row {
+  max-width: none;
+  align-items: flex-end;
+}
+html[data-skin="claude"] .section__title {
+  font-size: clamp(34px, 3.6vw, 52px);
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+}
+html[data-skin="claude"] .section__desc {
+  max-width: 48ch;
+  margin-top: 18px;
+  line-height: 1.7;
+}
+html[data-skin="claude"] .eyebrow {
+  letter-spacing: 0.18em;
+}
+html[data-skin="claude"] .eyebrow::after {
+  width: 40px;
+  height: 1px;
+  background: var(--orange);
+}
+
+/* ---------- 关于：正文舒展，事实表去卡片化 ---------- */
+html[data-skin="claude"] .about {
+  gap: 80px;
+}
+html[data-skin="claude"] .about__lead {
+  font-family: var(--font-serif);
+  font-size: 22px !important;
+  font-weight: 600;
+  line-height: 1.55 !important;
+  letter-spacing: -0.005em;
+  color: var(--ink) !important;
+}
+html[data-skin="claude"] .about__text p {
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+html[data-skin="claude"] .about__text p + p {
+  margin-top: 18px;
+}
+html[data-skin="claude"] .facts {
+  top: 96px;
+  padding: 20px 0 0;
+  border: 0;
+  border-top: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+}
+html[data-skin="claude"] .facts__row {
+  padding: 14px 0;
+  border-bottom-color: var(--line);
+}
+html[data-skin="claude"] .facts dt {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+html[data-skin="claude"] .facts dd {
+  font-size: 14px;
+  color: var(--ink);
+}
+html[data-skin="claude"] .facts__now {
+  margin-top: 20px;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--sage);
+  color: var(--ink);
+}
+
+/* ---------- 能力：三栏文字，不再是一排盒子 ---------- */
+html[data-skin="claude"] .skills {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+html[data-skin="claude"] .skill-card {
+  padding: 28px 32px 8px;
+  border: 0;
+  border-left: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+}
+html[data-skin="claude"] .skill-card:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+html[data-skin="claude"] .skill-card:last-child {
+  padding-right: 0;
+}
+html[data-skin="claude"] .skill-card:hover {
+  border-color: var(--line);
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+html[data-skin="claude"] .skill-card__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+html[data-skin="claude"] .skill-card h3 {
+  font-size: 24px;
+  line-height: 1.25;
+}
+html[data-skin="claude"] .skill-card__desc {
+  min-height: 48px;
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.65;
+}
+html[data-skin="claude"] .meters {
+  gap: 14px;
+  margin-top: 24px;
+}
+
+/* ---------- 作品：标签去底色，标题提一档 ---------- */
+html[data-skin="claude"] .cover__label {
+  top: 20px;
+  left: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+html[data-skin="claude"] .project h3 {
+  font-size: 26px;
+  line-height: 1.3;
+}
+html[data-skin="claude"] .project__desc {
+  line-height: 1.7;
+}
+
+/* ---------- 原则：从时间线改成三栏大字 ---------- */
+html[data-skin="claude"] .timeline {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+  max-width: none;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+html[data-skin="claude"] .timeline__item {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 0;
+}
+html[data-skin="claude"] .timeline__time {
+  padding-top: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--orange-ink);
+}
+html[data-skin="claude"] .timeline__content {
+  padding: 0;
+  border-left: 0;
+}
+html[data-skin="claude"] .timeline__content::before,
+html[data-skin="claude"] .timeline__item:first-child .timeline__content::before {
+  display: none;
+}
+html[data-skin="claude"] .timeline__content h3 {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+html[data-skin="claude"] .timeline__content h3 span {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--muted);
+}
+html[data-skin="claude"] .timeline__content p {
+  max-width: 36ch;
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+html[data-skin="claude"] .timeline__tags {
+  margin-top: 18px;
+}
+html[data-skin="claude"] .timeline__tags li {
+  padding: 4px 9px;
+  border-color: var(--line);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+/* ---------- 联系：一张纸上的大标题收尾，不再是盒子 ---------- */
+html[data-skin="claude"] .contact-card {
+  overflow: visible;
+  padding: 40px 0 0;
+  border: 0;
+  border-top: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+}
+html[data-skin="claude"] .contact-card__title {
+  margin-top: 20px;
+  font-size: clamp(46px, 5.4vw, 78px);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+html[data-skin="claude"] .contact-card__desc {
+  max-width: 48ch;
+  margin-top: 22px;
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+html[data-skin="claude"] .contact-card__actions {
+  margin-top: 32px;
+}
+html[data-skin="claude"] .contact-card__socials {
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+html[data-skin="claude"] .site-footer {
+  padding-block: 28px 36px;
+}
+html[data-skin="claude"] .footer__inner {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- 整页版式的响应式 ---------- */
+@media (max-width: 960px) {
+  html[data-skin="claude"] .header__inner {
+    height: 62px;
+  }
+  /* 移动端 nav 是 fixed 全屏层：不能继承桌面网格的列定位，否则会被压成中间一列。 */
+  html[data-skin="claude"] .header__inner .nav {
+    grid-column: auto;
+    justify-self: stretch;
+  }
+  html[data-skin="claude"] .hero {
+    padding-top: 120px;
+    padding-bottom: 56px;
+  }
+  html[data-skin="claude"] .hero__inner {
+    gap: 56px;
+  }
+  html[data-skin="claude"] .about {
+    gap: 36px;
+  }
+}
+
+@media (max-width: 900px) {
+  html[data-skin="claude"] .skills {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html[data-skin="claude"] .skill-card {
+    padding: 24px 0 20px;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+  html[data-skin="claude"] .skill-card:first-child {
+    padding-top: 8px;
+    border-top: 0;
+  }
+  html[data-skin="claude"] .skill-card__desc {
+    min-height: 0;
+  }
+  html[data-skin="claude"] .timeline {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+
+@media (max-width: 760px) {
+  html[data-skin="claude"] main .section {
+    padding-block: 72px 80px;
+  }
+  html[data-skin="claude"] .section__head {
+    margin-bottom: 36px;
+  }
+  html[data-skin="claude"] .section__title {
+    font-size: 31px;
+  }
+  html[data-skin="claude"] .section__head--row {
+    align-items: flex-start;
+  }
+  html[data-skin="claude"] .about__lead {
+    font-size: 20px !important;
+  }
+  html[data-skin="claude"] .timeline__content h3,
+  html[data-skin="claude"] .skill-card h3,
+  html[data-skin="claude"] .project h3 {
+    font-size: 22px;
+  }
+  html[data-skin="claude"] .contact-card {
+    padding-top: 32px;
+  }
+}
+
+@media (max-width: 560px) {
+  html[data-skin="claude"] .hero {
+    padding-top: 108px;
+    padding-bottom: 48px;
   }
 }

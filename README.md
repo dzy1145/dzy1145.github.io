@@ -78,17 +78,18 @@ personal-site/
 
 - **六色**：paper `#EFEAE0` / card `#E5DFD2` / ink `#1A1A1A` / orange `#CD6F47` / sage `#BDCEC0` / deep sage `#6B8A6F`；橙色小字用 `#9E4529`，墨夜和 Claude 的文字都保持对比度。
 - **字体分工**：标题 / 大数字用衬线（Noto Serif SC / Source Han Serif SC / Songti SC，拉丁回退 Georgia）；正文、按钮、标签继续用 Geist / UI 无衬线；eyebrow / 元信息 / 路径用 Geist Mono。不下载新字体，衬线走系统回退，无第三方请求。
-- **结构**：全站 flat 暖米色，去掉网格、光晕、噪点、聚光、3D 倾斜、阴影堆叠；减少大面积黑块：DeskPanel 封面鼠尾草、早八浅纸、简记暖沙；技能图标鼠尾草底、进度条橙色；主按钮改纸色描边 + 橙色圆点，悬停从圆点扩散成橙色底（MicroKit Next Dot Fill 原生版），不再用整块墨黑按钮。名片里的「Windows · Android」「全本地数据」已从绝对定位悬浮标签改成卡片底部正常排版的 inline chips，头像为正圆插图。
-- **圆角**：按钮 10、卡片 16、小图标 10；只有圆形图标按钮、标签等语义为圆的保留全圆。顶部导航从全圆胶囊变成 16px 卡片式悬浮条。
+- **结构**：全站 flat 暖米色，去掉网格、光晕、噪点、聚光、3D 倾斜、阴影堆叠；减少大面积黑块：DeskPanel 封面鼠尾草、早八浅纸、简记浅杏桃（标志橙的浅 tint `#EBD5C4`）；技能图标鼠尾草底、进度条橙色；主按钮改纸色描边 + 橙色圆点，悬停从圆点扩散成橙色底（MicroKit Next Dot Fill 原生版），不再用整块墨黑按钮。名片里的「Windows · Android」「全本地数据」已从绝对定位悬浮标签改成卡片底部正常排版的 inline chips，头像为正圆插图。
+- **整页 editorial 版式**：顶部改为通栏纸色导航（细分隔线、当前项橙点，不再用胶囊盒子）；首屏留白放大并隐藏科技跑马灯；每个 section 用通栏细线 + 大号衬线标题分区；关于区改成舒展正文与去边框的结构化事实表；能力区从三张盒卡改为带细竖线的三栏文字；原则区从时间线改为三列衬线大字；联系区去掉圆角卡片，以通栏墨线和超大衬线标题收尾。
+- **圆角**：按钮 10、项目卡片 16、小图标 10；只有圆形图标按钮、标签、头像等语义为圆的保留全圆。导航不再使用圆角容器，技能 / 原则 / 联系区为无框版式。
 - **皮肤切换**：`aria-pressed` / `aria-label` / `title` 同步；`localStorage["ce1031-skin"]` 记忆选择；首次访问跟随 `prefers-color-scheme`。支持 View Transitions 的浏览器播放 650ms 圆形 reveal（原点为右上角按钮，`cubic-bezier(.4,0,.2,1)`），降级为即时切换；`prefers-reduced-motion` 下不播动画。图标按目标主题在太阳 / 月亮之间旋转淡入淡出，按钮按下 `scale(.94)`，与 MicroKit ThemeSwitchTrio 的 Circle 模式一致。
 - **按钮反馈**：`复制邮箱` 采用 MicroKit Copy Confirm 模式——点击后按钮泛橙、复制图标切为对勾、“复制邮箱”向上滚出“已复制”，1.8 秒后恢复；重复点击会重播，`aria-label` 同步。主按钮为 Next Dot Fill（橙色圆点扩散填充）；回顶按钮的箭头 hover 上移；全局保留可见焦点与 `prefers-reduced-motion` 降级。
 
 ### 字号与动效
 
-- 仍使用原 Tailwind 字号阶梯：首屏名字 96、陈述 60（1080 以下缩为 72/48，760 以下 60/36）；区块标题 36；正文 16；次要信息 12–14。
+- 墨夜仍使用原 Tailwind 字号阶梯：首屏名字 96、陈述 60（1080 以下缩为 72/48，760 以下 60/36）；区块标题 36；正文 16；次要信息 12–14。Claude 首屏仍为 96/60，但区块标题放大到 `clamp(34px, 3.6vw, 52px)`、简介 lead 22px、联系收尾大标题 `clamp(46px, 5.4vw, 78px)`，正文行高 1.7–1.75。
 - 墨夜保留进场 / 菜单 / 按钮过渡（统一曲线 `cubic-bezier(0.22,1,0.36,1)`，进场 700ms，技能条 `scaleX`，移动菜单 60ms 阶梯）。
-- Claude 沿用原动效速度，只替换皮肤层；换肤用 MicroKit Circle：650ms 圆形扩散；减少动效时全部即时。
-- **性能**：墨夜去掉 `bg__glow` 的实时 `blur(100px)` 与 drift 动画、`grad-text` 的 `background-position` 循环、box-shadow 脉冲以及导航 / 回顶 / 标签的 `backdrop-filter`；页面常驻 CSS 动画从 10 个降到 2 个（光标闪烁 + 跑马灯）。Claude 下背景层 `display:none`，并跳过聚光 / 倾斜的指针计算。实测（1440×1000、无减少动效、本机无头 Edge）：墨夜空闲 4 秒 TaskDuration 0.664s → 0.043s、RecalcStyleCount 426 → 13；连续滚动 3 秒平均帧间隔 10ms → 2.9ms；Claude 为 2.8–2.9ms。两套主题在 320–1440 宽度均无横向溢出。
+- Claude 沿用原进场 / 菜单 / 按钮过渡，但隐藏跑马灯后只剩光标闪烁一个常驻 CSS 动画；换肤用 MicroKit Circle：650ms 圆形扩散；减少动效时全部即时。
+- **性能**：墨夜去掉 `bg__glow` 的实时 `blur(100px)` 与 drift 动画、`grad-text` 的 `background-position` 循环、box-shadow 脉冲以及导航 / 回顶 / 标签的 `backdrop-filter`；页面常驻 CSS 动画从 10 个降到 2 个（光标闪烁 + 跑马灯）。Claude 下背景层 `display:none`，隐藏跑马灯，并跳过聚光 / 倾斜的指针计算。实测（1440×1000、无减少动效、本机无头 Edge，改版前后）：墨夜空闲 4 秒 TaskDuration 0.664s → 0.038–0.043s、RecalcStyleCount 426 → 12–13；滚动 3 秒从 300 帧（平均 10ms）到 180 帧（60fps 上限，p95 16.7ms，无 >34ms 长帧）；Claude 最终常驻动画 1 个、空闲 TaskDuration 约 0.031s。Claude 与墨夜在 320–1440 宽度均无横向溢出，移动端菜单已验证。
 
 字体授权见 `assets/fonts/OFL.txt` 与 `LICENSE.txt`。要改深色设计，改 `styles.css` 顶部变量；要改 Claude 皮肤，改 `claude-skin.css` 的 `html[data-skin="claude"]` 块。完整 Claude 视觉规范见工作区 skill：`tools/skills/claude-editorial-style/`。
 
