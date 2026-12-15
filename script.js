@@ -10,6 +10,100 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
+  /* ---------- 皮肤切换：墨夜 / Claude（MicroKit ThemeSwitchTrio · Circle 的 vanilla JS 版） ---------- */
+  const rootEl = document.documentElement;
+  const skinToggle = $("#skinToggle");
+  const themeMeta = $('meta[name="theme-color"]');
+  const SKIN_KEY = "ce1031-skin";
+  const readSkin = () => (rootEl.dataset.skin === "claude" ? "claude" : "noir");
+
+  const paintSkin = (skin) => {
+    rootEl.dataset.skin = skin;
+    rootEl.style.colorScheme = skin === "claude" ? "light" : "dark";
+    if (themeMeta) {
+      themeMeta.setAttribute("content", skin === "claude" ? "#EFEAE0" : "#000000");
+    }
+    if (!skinToggle) return;
+    const next = skin === "claude" ? "noir" : "claude";
+    const label = next === "claude" ? "切换到 Claude 纸感皮肤" : "切换到墨夜深色皮肤";
+    skinToggle.setAttribute("aria-pressed", String(skin === "claude"));
+    skinToggle.setAttribute("aria-label", label);
+    skinToggle.title = label;
+  };
+
+  const storeSkin = (skin) => {
+    try {
+      localStorage.setItem(SKIN_KEY, skin);
+    } catch (error) {
+      /* 隐私模式禁写 localStorage：当前切换仍生效，只是不记忆。 */
+    }
+  };
+
+  let viewSwitchCount = 0;
+  let viewSwitching = false;
+
+  const switchSkin = (next, origin) => {
+    if (viewSwitching) return;
+    const finish = () => {
+      paintSkin(next);
+      storeSkin(next);
+    };
+    if (typeof document.startViewTransition !== "function" || reduceMotion.matches) {
+      finish();
+      return;
+    }
+
+    const rect = origin.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const radius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+    const id = String(++viewSwitchCount);
+    viewSwitching = true;
+    rootEl.dataset.themeSwitch = id;
+
+    try {
+      const transition = document.startViewTransition(() => finish());
+      transition.ready
+        .then(() => {
+          rootEl.animate(
+            {
+              clipPath: [
+                `circle(0px at ${x}px ${y}px)`,
+                `circle(${radius}px at ${x}px ${y}px)`,
+              ],
+            },
+            {
+              duration: 650,
+              easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+              pseudoElement: "::view-transition-new(root)",
+            }
+          );
+        })
+        .catch(() => {});
+      transition.finished
+        .catch(() => {})
+        .finally(() => {
+          viewSwitching = false;
+          if (rootEl.dataset.themeSwitch === id) delete rootEl.dataset.themeSwitch;
+        });
+    } catch (error) {
+      // View Transition 在极少数环境下会同步抛错；退回即时换肤。
+      viewSwitching = false;
+      if (rootEl.dataset.themeSwitch === id) delete rootEl.dataset.themeSwitch;
+      finish();
+    }
+  };
+
+  if (skinToggle) {
+    paintSkin(readSkin());
+    skinToggle.addEventListener("click", () => {
+      switchSkin(readSkin() === "claude" ? "noir" : "claude", skinToggle);
+    });
+  }
+
   /* ---------- 年份 ---------- */
   const yearEl = $("#year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());

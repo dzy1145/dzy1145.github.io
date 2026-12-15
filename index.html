@@ -7,7 +7,7 @@
   <meta name="description" content="C.e1031 的个人主页：独立开发者，做 Windows 桌面与 Android 小工具，偏爱本地优先、不联网。" />
   <meta name="author" content="C.e1031" />
   <meta name="theme-color" content="#000000" />
-  <meta name="color-scheme" content="dark" />
+  <meta name="color-scheme" content="dark light" />
 
   <!-- 社交分享信息：已指向 GitHub Pages 域名 -->
   <meta property="og:type" content="website" />
@@ -27,10 +27,24 @@
   <link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="claude-skin.css" />
 
   <script>
-    document.documentElement.classList.remove('no-js');
-    document.documentElement.classList.add('js');
+    (function () {
+      var root = document.documentElement;
+      var skin = "noir";
+      try {
+        var saved = localStorage.getItem("ce1031-skin");
+        if (saved === "claude" || saved === "noir") skin = saved;
+        else if (window.matchMedia("(prefers-color-scheme: light)").matches) skin = "claude";
+      } catch (e) {}
+      root.dataset.skin = skin;
+      root.style.colorScheme = skin === "claude" ? "light" : "dark";
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", skin === "claude" ? "#EFEAE0" : "#000000");
+      root.classList.remove("no-js");
+      root.classList.add("js");
+    })();
   </script>
 
   <!-- 结构化数据：方便搜索引擎识别。上线后替换 url / sameAs -->
@@ -74,10 +88,25 @@
         <a class="btn btn--sm btn--primary nav__cta" href="mailto:ce_1031@163.com">联系我</a>
       </nav>
 
-      <button class="menu-toggle" id="menuToggle" type="button"
-              aria-expanded="false" aria-controls="nav" aria-label="打开菜单">
-        <span></span><span></span>
-      </button>
+      <div class="header-actions">
+        <button class="skin-toggle" id="skinToggle" type="button"
+                aria-label="切换到 Claude 纸感皮肤" aria-pressed="false"
+                title="切换皮肤：墨夜 / Claude">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z" />
+          </svg>
+        </button>
+        <button class="menu-toggle" id="menuToggle" type="button"
+                aria-expanded="false" aria-controls="nav" aria-label="打开菜单">
+          <span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -390,8 +419,8 @@
           <article class="project project--featured" data-reveal data-spotlight>
             <div class="project__cover cover--deskpanel">
               <img class="cover__shot" src="assets/projects/deskpanel-settings.png"
-                   alt="DeskPanel 设置界面：外观、监控、常用、服务、额度分区"
-                   width="820" height="636" />
+                   alt="DeskPanel 的 Claude 纸感皮肤设置界面：三款皮肤、留白与编辑式字阶"
+                   width="820" height="800" />
               <span class="cover__label">01 / Windows 桌面</span>
             </div>
             <div class="project__body">
@@ -400,14 +429,14 @@
               <p class="project__desc">
                 硬件监控、常用软件、服务开关和开机启动项，都收进一条贴在桌面上的侧栏：
                 连 Microsoft Store 应用的自启项也能开关，参数全在可视化设置里改。
-                WPF / .NET 8 编写，MIT 开源。
+                有墨夜 / 纯黑 / Claude 纸感三套皮肤，切换即时生效。WPF / .NET 8 编写，MIT 开源。
               </p>
               <ul class="tags">
                 <li>C#</li><li>WPF</li><li>.NET 8</li><li>Windows API</li>
               </ul>
               <div class="project__links">
                 <a class="project__link" href="https://github.com/dzy1145/DeskPanel/releases" target="_blank" rel="noopener noreferrer">
-                  下载 v1.5.5
+                  下载 v1.8.0
                   <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M5 12h14" /><path d="m13 6 6 6-6 6" />

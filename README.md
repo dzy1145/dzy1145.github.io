@@ -4,10 +4,11 @@
 
 一个只用来**展示自己**的个人主页：介绍、作品、原则、联系方式。不是求职页，也不是接项目的落地页，所以没有 CTA 漏斗、没有报价 FAQ、没有客户评价区。
 
-纯 **HTML + CSS + 原生 JavaScript**，无框架、无构建、无第三方请求。设计系统按 `landing-page-design` 的视觉规范落地：自托管 Geist、8pt 间距、Tailwind 字号阶梯、扁平表面、悬浮胶囊导航、全高移动菜单。
+纯 **HTML + CSS + 原生 JavaScript**，无框架、无构建、无第三方请求。双皮肤：默认「墨夜」是原来的深色设计；右上角太阳 / 月亮按钮可切到 **Claude Editorial**（暖米色 `#EFEAE0`、浅卡片 `#E5DFD2`、强调黑 `#1A1A1A`、标志橙 `#CD6F47`、鼠尾草 `#BDCEC0` / 深鼠尾草 `#6B8A6F`；粗体衬线标题 + 无衬线界面小字），切换动效采用 MicroKit ThemeSwitchTrio 的 Circle 模式（View Transition 从按钮中心圆形展开）。两套主题都保留自托管 Geist、8pt 间距、悬浮导航、全高移动菜单和 `prefers-reduced-motion`。
 
 - 手机 / 平板 / 桌面三档布局
 - 支持 `prefers-reduced-motion`，动效尊重系统设置
+- 右上角皮肤切换：墨夜 ⇄ Claude，`localStorage` 记忆；首次访问跟随系统 `prefers-color-scheme`
 - 含 SEO、Open Graph、JSON-LD、favicon、1200×630 分享图和 404 页
 - 无统计、无 Cookie，字体也不走外部 CDN
 
@@ -22,7 +23,7 @@
 更推荐起一个本地服务器（剪贴板 API 的行为更接近线上）：
 
 ```bash
-cd wdq0921
+cd personal-site
 python -m http.server 8080
 ```
 
@@ -31,10 +32,11 @@ python -m http.server 8080
 ## 文件结构
 
 ```text
-wdq0921/
+personal-site/
 ├── index.html                # 页面结构与全部文案
 ├── styles.css                # 设计系统（字体、颜色、间距、动效、响应式）
-├── script.js                 # 导航、打字机、滚动显现、复制邮箱、聚光/倾斜
+├── claude-skin.css           # Claude Editorial 覆盖层 + 右上角皮肤切换按钮
+├── script.js                 # 导航、打字机、滚动显现、复制邮箱、聚光/倾斜、皮肤切换
 ├── 404.html                  # 自定义 404
 ├── assets/
 │   ├── favicon.svg
@@ -57,41 +59,35 @@ wdq0921/
 
 | 项目 | 简介 | 技术 | 链接 |
 | --- | --- | --- | --- |
-| **DeskPanel** | Windows 桌面右侧常驻侧栏：硬件监控、常用软件、服务开关、开机启动项（含 Store 应用），带可视化设置 | C# / WPF / .NET 8 / Windows API | [源码](https://github.com/dzy1145/DeskPanel) · [下载 v1.5.5](https://github.com/dzy1145/DeskPanel/releases) |
+| **DeskPanel** | Windows 桌面右侧常驻侧栏：硬件监控、常用软件、服务开关、开机启动项（含 Store 应用），可视化设置，墨夜 / 纯黑 / Claude 纸感三套皮肤 | C# / WPF / .NET 8 / Windows API | [源码](https://github.com/dzy1145/DeskPanel) · [下载 v1.8.0](https://github.com/dzy1145/DeskPanel/releases) |
 | **早八** | 纯本地安卓课表：周课表按周次过滤、多学期、节次表、深浅色主题；教务 .xls / JSON 导入 + 269 校教务抓取、启动自动检查更新 | Vue 3 / uni-app / SQLite | [源码](https://github.com/dzy1145/zaoba) · [下载 v1.3.0](https://github.com/dzy1145/zaoba/releases) |
 | **简记** | 本地记账 Android App：按天列账、月度统计、趋势折线，分类占比是可拖动的 3D 转盘饼图；账目不上云 | Vue 3 / uni-app / Canvas 2D | [源码](https://github.com/dzy1145/jianji) · [下载 v1.5.0](https://github.com/dzy1145/jianji/releases) |
 
 首屏统计也是从这三个项目推出来的：**3** 个公开项目、**2** 个平台（Windows / Android）、**0** 个云端依赖。
 
-## 设计系统
+## 皮肤与设计系统
 
-### 字体
+### 墨夜（默认深色）
 
-- 拉丁字母与数字：**Geist**（可变字重 100–900），自托管 `assets/fonts/Geist-Variable.woff2`
-- 代码与数字：**Geist Mono**
-- 中文：回落到 PingFang SC / 鸿蒙 / 微软雅黑，不额外下载中文字体
+原来的深色设计保留在 `styles.css`：`#000` 背景、`#181818` 卡片、`#1F1F1F` 次级表面，品牌紫 `#7350FF` 与青色强调；背景光晕、网格、噪点、聚光、3D 倾斜、渐变动画都在这一套。右上角切换按钮也沿用墨夜的几何。
 
-字体授权见 `assets/fonts/OFL.txt` 与 `LICENSE.txt`。要换字体，改 `styles.css` 顶部的 `--font-sans` / `--font-mono`。
+### Claude Editorial（浅色）
 
-### 字号
+`claude-skin.css` 以 `html[data-skin="claude"]` 覆盖，不改原深色 CSS：
 
-只使用 Tailwind 的阶梯：12 / 14 / 16 / 18 / 20 / 24 / 30 / 36 / 48 / 60 / 72 / 96 px。桌面端首屏名字 96、陈述 60；区块标题 36；正文 16；次要信息 12–14。
+- **六色**：paper `#EFEAE0` / card `#E5DFD2` / ink `#1A1A1A` / orange `#CD6F47` / sage `#BDCEC0` / deep sage `#6B8A6F`；橙色小字用 `#9E4529`，墨夜和 Claude 的文字都保持对比度。
+- **字体分工**：标题 / 大数字用衬线（Noto Serif SC / Source Han Serif SC / Songti SC，拉丁回退 Georgia）；正文、按钮、标签继续用 Geist / UI 无衬线；eyebrow / 元信息 / 路径用 Geist Mono。不下载新字体，衬线走系统回退，无第三方请求。
+- **结构**：全站 flat 暖米色，去掉网格、光晕、噪点、聚光、3D 倾斜、阴影堆叠；卡片 / 项目封面用六色色块（DeskPanel 封面墨黑、早八鼠尾草、简记浅纸）；主按钮墨黑 + 纸白字；关键词、进度条、选中状态、开关按钮用橙色点缀。
+- **圆角**：按钮 10、卡片 16、小图标 10；只有圆形图标按钮、标签等语义为圆的保留全圆。顶部导航从全圆胶囊变成 16px 卡片式悬浮条。
+- **皮肤切换**：`aria-pressed` / `aria-label` / `title` 同步；`localStorage["ce1031-skin"]` 记忆选择；首次访问跟随 `prefers-color-scheme`。支持 View Transitions 的浏览器播放 650ms 圆形 reveal（原点为右上角按钮，`cubic-bezier(.4,0,.2,1)`），降级为即时切换；`prefers-reduced-motion` 下不播动画。图标按目标主题在太阳 / 月亮之间旋转淡入淡出，按钮按下 `scale(.94)`，与 MicroKit ThemeSwitchTrio 的 Circle 模式一致。
 
-### 间距与圆角
+### 字号与动效
 
-间距只用 0 / 2 / 4 / 8 / 12 / 16 / 24 / 32 / 40 / 48 / 64 / 80 / 96；圆角使用 12 / 16 / 24 / 999。区块上下留白 96（移动端 64），卡片内边距 24 / 32，按钮 8×12。
+- 仍使用原 Tailwind 字号阶梯：首屏名字 96、陈述 60（1080 以下缩为 72/48，760 以下 60/36）；区块标题 36；正文 16；次要信息 12–14。
+- 墨夜动效不变（统一曲线 `cubic-bezier(0.22,1,0.36,1)`，进场 700ms，技能条 `scaleX`，移动菜单 60ms 阶梯）。
+- Claude 沿用原动效速度，只替换皮肤层；换肤用 MicroKit Circle：650ms 圆形扩散；减少动效时全部即时。
 
-### 颜色
-
-深色表面取规范里的黑灰阶：`#000` 背景、`#181818` 卡片、`#1F1F1F` 次级表面、`#272727` 描边。品牌紫 `#7350FF`（按钮 hover `#5F3BF2`，白字对比度 4.86:1 / 6.19:1，满足 WCAG AA）与青色 `#22D3EE` 只做强调；背景光晕是独立装饰层，不写进卡片背景。
-
-### 动效
-
-- 统一曲线 `cubic-bezier(0.22, 1, 0.36, 1)`
-- 进场位移 32px、700ms，只播一次
-- 技能条用 `scaleX` 而不是 `width`
-- 移动菜单全屏打开，链接按 60ms 递增入场
-- 所有按钮有 hover / active / focus 状态
+字体授权见 `assets/fonts/OFL.txt` 与 `LICENSE.txt`。要改深色设计，改 `styles.css` 顶部变量；要改 Claude 皮肤，改 `claude-skin.css` 的 `html[data-skin="claude"]` 块。完整 Claude 视觉规范见工作区 skill：`tools/skills/claude-editorial-style/`。
 
 ## 内容状态
 
@@ -179,6 +175,7 @@ Framework Preset 选 **Other**，Build Command 留空，Output Directory 填 `.`
 - 移动端全屏菜单：链接逐条入场，Esc / 点关闭按钮收起，打开时锁定滚动
 - 滚动渐显、数字滚动、角色打字机
 - 名片聚光与轻微 3D 倾斜（仅精确指针设备）
+- 右上角皮肤切换：墨夜 ⇄ Claude Editorial（MicroKit Circle 圆形揭示、图标日月旋转淡入淡出、localStorage 记忆、首次跟随系统配色）
 - 复制邮箱（Clipboard API + `execCommand` 兜底）与 Toast
 - 回到顶部
 - 键盘可访问：skip link、focus ring、语义化标题层级
@@ -188,7 +185,7 @@ Framework Preset 选 **Other**，Build Command 留空，Output Directory 填 `.`
 
 ## 浏览器支持
 
-最近两年的 Chrome / Edge / Firefox / Safari。`backdrop-filter`、`mask-image` 在旧浏览器上会优雅降级，不影响阅读；不支持 IE。
+最近两年的 Chrome / Edge / Firefox / Safari。`backdrop-filter`、`mask-image` 在旧浏览器上会优雅降级；不支持 View Transitions 的浏览器里皮肤即时切换（图标、颜色、记忆仍生效）；不支持 IE。
 
 ## 可以继续扩展
 
