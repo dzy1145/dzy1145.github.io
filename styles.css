@@ -205,7 +205,6 @@ h3 {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: grad-shift 12s ease-in-out infinite alternate;
 }
 
 .icon {
@@ -251,9 +250,9 @@ h3 {
 .bg__glow {
   position: absolute;
   border-radius: 50%;
-  filter: blur(100px);
-  opacity: 0.45;
-  will-change: transform;
+  /* 静态柔光：不靠实时 blur / transform 动画，滚动与低端 GPU 更稳。 */
+  filter: none;
+  opacity: 0.34;
 }
 .bg__glow--one {
   width: 50vw;
@@ -261,7 +260,6 @@ h3 {
   top: -20vw;
   left: -12vw;
   background: radial-gradient(circle, #4c1d95 0%, transparent 68%);
-  animation: drift-a 24s ease-in-out infinite alternate;
 }
 .bg__glow--two {
   width: 42vw;
@@ -269,7 +267,6 @@ h3 {
   top: -10vw;
   right: -12vw;
   background: radial-gradient(circle, #0e7490 0%, transparent 68%);
-  animation: drift-b 28s ease-in-out infinite alternate;
 }
 .bg__glow--three {
   width: 38vw;
@@ -277,16 +274,15 @@ h3 {
   top: 58vh;
   left: 44%;
   background: radial-gradient(circle, #831843 0%, transparent 70%);
-  opacity: 0.22;
-  animation: drift-a 32s ease-in-out infinite alternate-reverse;
+  opacity: 0.16;
 }
 
 .bg__noise {
   position: absolute;
   inset: 0;
-  opacity: 0.04;
+  opacity: 0.025;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  mix-blend-mode: overlay;
+  mix-blend-mode: normal;
 }
 
 /* ---------- 按钮 ---------- */
@@ -371,9 +367,7 @@ h3 {
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background: rgba(24, 24, 24, 0.78);
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  background: rgba(24, 24, 24, 0.94);
 }
 .site-header.is-scrolled .header__inner {
   border-color: var(--line-strong);
@@ -499,7 +493,8 @@ body.menu-open .menu-toggle span:nth-child(2) {
   color: var(--text-soft);
 }
 .pill .dot {
-  animation: pulse-violet 2.4s ease-out infinite;
+  /* 保持静态光环；循环 box-shadow 动画会在高 DPI 下持续触发重绘。 */
+  box-shadow: 0 0 0 4px rgba(124, 92, 255, 0.16);
 }
 .pill__sep {
   width: 1px;
@@ -739,7 +734,6 @@ body.menu-open .menu-toggle span:nth-child(2) {
   border-radius: 50%;
   background: var(--green);
   box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.13);
-  animation: pulse-dot 2.6s ease-out infinite;
 }
 
 .id-card__quote {
@@ -1261,8 +1255,7 @@ body.menu-open .menu-toggle span:nth-child(2) {
   padding: 4px 8px;
   border: 1px solid var(--line-strong);
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.55);
-  backdrop-filter: blur(8px);
+  background: rgba(0, 0, 0, 0.72);
   font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 0.1em;
@@ -1691,9 +1684,8 @@ body.menu-open .menu-toggle span:nth-child(2) {
   padding: 0;
   border: 1px solid var(--line-strong);
   border-radius: 999px;
-  background: rgba(24, 24, 24, 0.9);
+  background: rgba(24, 24, 24, 0.96);
   color: var(--text-soft);
-  backdrop-filter: blur(12px);
   opacity: 0;
   visibility: hidden;
   transform: translateY(10px);

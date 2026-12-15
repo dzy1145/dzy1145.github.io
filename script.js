@@ -295,6 +295,7 @@
   if (finePointer.matches && !reduceMotion.matches) {
     $$("[data-spotlight]").forEach((card) => {
       card.addEventListener("pointermove", (event) => {
+        if (rootEl.dataset.skin === "claude") return;
         const rect = card.getBoundingClientRect();
         card.style.setProperty("--mx", `${event.clientX - rect.left}px`);
         card.style.setProperty("--my", `${event.clientY - rect.top}px`);
@@ -309,6 +310,7 @@
 
     if (tiltArea && tiltCard) {
       tiltArea.addEventListener("pointermove", (event) => {
+        if (rootEl.dataset.skin === "claude") return;
         const rect = tiltArea.getBoundingClientRect();
         const px = (event.clientX - rect.left) / rect.width - 0.5;
         const py = (event.clientY - rect.top) / rect.height - 0.5;
@@ -356,6 +358,23 @@
   };
 
   $$("[data-copy]").forEach((button) => {
+    const idleLabel = button.getAttribute("aria-label") || "复制邮箱";
+    const doneLabel = idleLabel.replace(/^复制/, "已复制");
+    let resetTimer = 0;
+
+    const markCopied = () => {
+      window.clearTimeout(resetTimer);
+      // 连续点击时重播：先移除再强制回流，然后重新加上。
+      button.classList.remove("is-copied");
+      void button.offsetWidth;
+      button.classList.add("is-copied");
+      button.setAttribute("aria-label", doneLabel);
+      resetTimer = window.setTimeout(() => {
+        button.classList.remove("is-copied");
+        button.setAttribute("aria-label", idleLabel);
+      }, 1800);
+    };
+
     button.addEventListener("click", async () => {
       const text = button.dataset.copy || "";
       if (!text) return;
@@ -363,16 +382,15 @@
       try {
         if (navigator.clipboard && window.isSecureContext) {
           await navigator.clipboard.writeText(text);
-          showToast(`已复制：${text}`);
+          markCopied();
         } else if (fallbackCopy(text)) {
-          showToast(`已复制：${text}`);
+          markCopied();
         } else {
           showToast(`请手动复制：${text}`);
         }
       } catch (error) {
-        showToast(
-          fallbackCopy(text) ? `已复制：${text}` : `请手动复制：${text}`
-        );
+        if (fallbackCopy(text)) markCopied();
+        else showToast(`请手动复制：${text}`);
       }
     });
   });
