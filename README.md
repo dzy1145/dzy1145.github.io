@@ -2,6 +2,16 @@
 
 线上地址：**<https://dzy1145.github.io/>**
 
+## 像素工作桌
+
+打开 [index.html](index.html) 即可预览。页面使用 `desk.css`、`desk.js` 和 assets 下的 desk、panel、calendar、pig 四幅 SVG，沿用头像、Geist 字体及原有深浅色偏好。作品按 Windows 和 Android 筛选，下载入口使用各仓库的 `releases/latest`，无需手动更换版本号。
+
+[桌面预览](preview/desk-desktop.png) · [手机预览](preview/desk-mobile.png) · [夜间预览](preview/desk-night.png)
+
+2026-12-18 发布「像素工作桌」。已在 320、390、768、1024、1280、1440 宽度测试，并核对三个 GitHub 最新发布页。404 和分享图沿用原版。
+
+## 旧版设计与维护记录（以下为历史资料）
+
 一个只用来**展示自己**的个人主页：介绍、作品、原则、联系方式。不是求职页，也不是接项目的落地页，所以没有 CTA 漏斗、没有报价 FAQ、没有客户评价区。
 
 纯 **HTML + CSS + 原生 JavaScript**，无框架、无构建、无第三方请求。双皮肤：默认「墨夜」是原来的深色设计；右上角太阳 / 月亮按钮可切到 **Claude Editorial**（暖米色 `#EFEAE0`、浅卡片 `#E5DFD2`、强调黑 `#1A1A1A`、标志橙 `#CD6F47`、鼠尾草 `#BDCEC0` / 深鼠尾草 `#6B8A6F`；粗体衬线标题 + 无衬线界面小字），切换动效采用 MicroKit ThemeSwitchTrio 的 Circle 模式（View Transition 从按钮中心圆形展开）。两套主题都保留自托管 Geist、8pt 间距、悬浮导航、全高移动菜单和 `prefers-reduced-motion`。
