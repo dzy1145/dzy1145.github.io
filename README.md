@@ -4,7 +4,7 @@
 
 ## 像素工作桌
 
-打开 [index.html](index.html) 即可预览。页面使用 `desk.css`、`desk.js` 和 assets 下的 desk、panel、calendar、pig 四幅 SVG，沿用头像、Geist 字体及原有深浅色偏好。作品按 Windows 和 Android 筛选，下载入口使用各仓库的 `releases/latest`，无需手动更换版本号。
+打开 [index.html](index.html) 即可预览。页面使用 `desk.css`、`desk.js` 和 assets 下的 desk、panel、calendar、pig、dizi 五幅 SVG，沿用头像、Geist 字体及原有深浅色偏好。作品按 Windows 和 Android 筛选，下载入口使用各仓库的 `releases/latest`，无需手动更换版本号。
 
 [桌面预览](preview/desk-desktop.png) · [手机预览](preview/desk-mobile.png) · [夜间预览](preview/desk-night.png)
 

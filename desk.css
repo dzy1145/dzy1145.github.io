@@ -74,6 +74,12 @@ article{display:flex;flex-direction:column;border-radius:20px;background:var(--c
 [data-skin=noir] .panel{--bg:#42675c}
 [data-skin=noir] .calendar{--bg:#805740}
 [data-skin=noir] .pig{--bg:#62547e}
+#dizi .cover{--bg:#bfdfee}
+[data-skin=noir] #dizi .cover{--bg:#405d76}
+@media(min-width:761px){
+  #dizi:last-child:nth-child(3n+4 of :not([hidden])){grid-column:1/-1;flex-direction:row}
+  #dizi:last-child:nth-child(3n+4 of :not([hidden])) .cover{flex:0 0 32%;aspect-ratio:auto}
+}
 .details{display:flex;flex:1;flex-direction:column;padding:24px 26px 18px}
 small{color:var(--muted);font-size:13px;font-weight:500}
 small b{padding:0 3px}
