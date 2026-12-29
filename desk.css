@@ -76,6 +76,14 @@ article{display:flex;flex-direction:column;border-radius:20px;background:var(--c
 [data-skin=noir] .pig{--bg:#62547e}
 #dizi .cover{--bg:#bfdfee}
 [data-skin=noir] #dizi .cover{--bg:#405d76}
+#roundtable .cover{--bg:#f6c9bd}
+[data-skin=noir] #roundtable .cover{--bg:#744752}
+@media(min-width:761px){
+  #roundtable:last-child:nth-child(3n+5 of :not([hidden])){grid-column:span 2;flex-direction:row}
+  #roundtable:last-child:nth-child(3n+5 of :not([hidden])) .cover{flex:0 0 46%;aspect-ratio:auto}
+  #roundtable:last-child:nth-child(3n+5 of :not([hidden])) .details{justify-content:center}
+  #roundtable:last-child:nth-child(3n+5 of :not([hidden])) .links{margin-top:0}
+}
 @media(min-width:761px){
   #dizi:last-child:nth-child(3n+4 of :not([hidden])){grid-column:1/-1;flex-direction:row}
   #dizi:last-child:nth-child(3n+4 of :not([hidden])) .cover{flex:0 0 32%;aspect-ratio:auto}
